@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Stock Portfolio Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📈 CodeAlpha Stock Portfolio Tracker</h1>
+
+    <p class="subtitle">
+        Calculate your stock investment using predefined stock prices.
+    </p>
+
+    <h2>Available Stocks</h2>
+
+    <table class="stock-table">
+
+        <thead>
+            <tr>
+                <th>Stock</th>
+                <th>Price ($)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>AAPL</td>
+                <td>$210</td>
+            </tr>
+
+            <tr>
+                <td>TSLA</td>
+                <td>$320</td>
+            </tr>
+
+            <tr>
+                <td>GOOGL</td>
+                <td>$180</td>
+            </tr>
+
+            <tr>
+                <td>MSFT</td>
+                <td>$450</td>
+            </tr>
+
+            <tr>
+                <td>AMZN</td>
+                <td>$200</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <form method="POST">
+
+        <label>Select Stock</label>
+
+        <select name="stock" required>
+
+            <option value="">-- Select Stock --</option>
+
+            <option value="AAPL">AAPL</option>
+            <option value="TSLA">TSLA</option>
+            <option value="GOOGL">GOOGL</option>
+            <option value="MSFT">MSFT</option>
+            <option value="AMZN">AMZN</option>
+
+        </select>
+
+        <label>Number of Shares</label>
+
+        <input
+            type="number"
+            name="shares"
+            min="1"
+            placeholder="Enter Number of Shares"
+            required>
+
+        <button type="submit">
+            Calculate Investment
+        </button>
+
+    </form>
+
+    {% if result %}
+
+        {% if result.error %}
+
+            <div class="error">
+
+                <h3>{{ result.error }}</h3>
+
+            </div>
+
+        {% else %}
+
+            <div class="result">
+
+                <h2>Investment Details</h2>
+
+                <p><strong>Stock :</strong> {{ result.stock }}</p>
+
+                <p><strong>Price :</strong> ${{ result.price }}</p>
+
+                <p><strong>Shares :</strong> {{ result.shares }}</p>
+
+                <p><strong>Total Investment :</strong> ${{ result.investment }}</p>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
